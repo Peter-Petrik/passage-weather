@@ -1,0 +1,31 @@
+id = "ecmwf-forecast-2016"
+title = "ECMWF main forecast as issued, 2016 to January 2023"
+kind = "past forecast"
+reader = "forecast-zarr"
+url = "https://storage.googleapis.com/weatherbench2/datasets/hres/2016-2022-0012-1440x721.zarr"
+area = "globe"
+grid = 0.25
+run_hour = 12
+first = "2016-01-01"
+last = "2023-01-10"
+period = "day"
+licence = "CC BY 4.0"
+credit = "© European Centre for Medium-Range Weather Forecasts (ECMWF), www.ecmwf.int, https://creativecommons.org/licenses/by/4.0/. Rearranged, values unchanged. ECMWF accepts no liability for errors or omissions in the data. Copy by WeatherBench 2."
+
+[[field]]
+id = "u10"
+name = "10m_u_component_of_wind"
+label = "Wind at 10 m, towards the east"
+units = "m s-1"
+
+[[field]]
+id = "v10"
+name = "10m_v_component_of_wind"
+label = "Wind at 10 m, towards the north"
+units = "m s-1"
+
+[[field]]
+id = "msl"
+name = "mean_sea_level_pressure"
+label = "Air pressure at sea level"
+units = "Pa"

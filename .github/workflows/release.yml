@@ -1,0 +1,61 @@
+# Publishes the image and a GitHub Release when a version tag (v1.2.3) is pushed:
+#   1. checks that the tag matches the version in the code and in CHANGELOG.md
+#   2. builds the image and runs the tests inside it
+#   3. pushes the image to ghcr.io, under its version only
+#   4. creates the GitHub Release with that version's section of CHANGELOG.md
+#
+# The Release comes last, so that none announces an image that cannot be pulled. A version that
+# has its Release is finished: running this again for it stops before anything is replaced.
+# No secret is stored: GITHUB_TOKEN, made by Actions for the run, does both.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the GitHub Release
+      packages: write   # the image
+    env:
+      IMAGE: ghcr.io/peter-petrik/passage-weather
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the tag and take the release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DONE="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -qxF "$GITHUB_REF_NAME" <<< "$DONE"; then echo "::error::$GITHUB_REF_NAME is already released"; exit 1; fi
+          VERSION="${GITHUB_REF_NAME#v}"
+          grep -qx "__version__ = \"$VERSION\"" archive/__init__.py || { echo "::error::The code is not version $VERSION"; exit 1; }
+          awk -v ver="$VERSION" '/^## \[/ { if (found) exit; if (index($0, "[" ver "]")) found=1; next } found && !/^\[.*\]: https:/' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has no entry for $VERSION"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: |
+          docker build --target test --tag engine-test .
+          docker run --rm --read-only --tmpfs /tmp engine-test
+
+      - name: Publish the image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --tag "$IMAGE:$VERSION" .
+          docker push "$IMAGE:$VERSION"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

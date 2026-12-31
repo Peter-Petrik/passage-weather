@@ -1,0 +1,33 @@
+# Builds the image and runs the tests inside it, on every push and pull request to main.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the test image
+        run: docker build --target test --tag engine-test .
+
+      - name: Run the tests
+        run: docker run --rm --read-only --tmpfs /tmp engine-test
+
+      # The published image must start as the job starts it: read-only, as another user.
+      - name: Start the published image
+        run: |
+          docker build --tag engine .
+          docker run --rm --read-only --tmpfs /tmp --user 1234:1234 --cap-drop ALL engine --version

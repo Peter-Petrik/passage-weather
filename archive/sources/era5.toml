@@ -1,0 +1,116 @@
+id = "era5"
+title = "ERA5 hourly past weather"
+kind = "past weather"
+reader = "era5-zarr"
+url = "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+area = "globe"
+grid = 0.25
+first = "1940-01-01"
+# Final values come a month at a time, always whole.
+period = "month"
+# Final months reach Google about three months late. Much later than that, the feed has stopped.
+late_after_days = 150
+licence = "CC BY 4.0"
+credit = "Contains modified Copernicus Climate Change Service information; ERA5 by ECMWF, copy by Google (ARCO-ERA5)."
+
+[[field]]
+id = "u10"
+name = "10m_u_component_of_wind"
+label = "Wind at 10 m, towards the east"
+units = "m s-1"
+
+[[field]]
+id = "v10"
+name = "10m_v_component_of_wind"
+label = "Wind at 10 m, towards the north"
+units = "m s-1"
+
+[[field]]
+id = "gust"
+name = "10m_wind_gust_since_previous_post_processing"
+label = "Strongest gust at 10 m in the hour before"
+units = "m s-1"
+
+[[field]]
+id = "msl"
+name = "mean_sea_level_pressure"
+label = "Air pressure at sea level"
+units = "Pa"
+
+[[field]]
+id = "t2m"
+name = "2m_temperature"
+label = "Air temperature at 2 m"
+units = "K"
+
+[[field]]
+id = "tp"
+name = "total_precipitation"
+label = "Rain and snow in the hour before, as water"
+units = "m"
+
+[[field]]
+id = "sst"
+name = "sea_surface_temperature"
+label = "Sea surface temperature"
+units = "K"
+
+[[field]]
+id = "ice"
+name = "sea_ice_cover"
+label = "Share of the sea covered by ice"
+units = "1"
+
+[[field]]
+id = "swh"
+name = "significant_height_of_combined_wind_waves_and_swell"
+label = "Significant wave height, wind sea and swell together"
+units = "m"
+
+[[field]]
+id = "mwp"
+name = "mean_wave_period"
+label = "Mean wave period"
+units = "s"
+
+[[field]]
+id = "mwd"
+name = "mean_wave_direction"
+label = "Mean wave direction, coming from"
+units = "degree"
+
+[[field]]
+id = "shts"
+name = "significant_height_of_total_swell"
+label = "Significant height of the swell"
+units = "m"
+
+[[field]]
+id = "mpts"
+name = "mean_period_of_total_swell"
+label = "Mean period of the swell"
+units = "s"
+
+[[field]]
+id = "mdts"
+name = "mean_direction_of_total_swell"
+label = "Mean direction of the swell, coming from"
+units = "degree"
+
+[[field]]
+id = "shww"
+name = "significant_height_of_wind_waves"
+label = "Significant height of the wind sea"
+units = "m"
+
+[[field]]
+id = "mpww"
+name = "mean_period_of_wind_waves"
+label = "Mean period of the wind sea"
+units = "s"
+
+[[field]]
+id = "mdww"
+name = "mean_direction_of_wind_waves"
+label = "Mean direction of the wind sea, coming from"
+units = "degree"

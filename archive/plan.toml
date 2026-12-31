@@ -1,0 +1,21 @@
+# What the archive gathers, in this order. Within a stage the newest comes first.
+
+[[stage]]
+source = "era5"
+from = "2016-01-01"
+
+[[stage]]
+source = "ecmwf-forecast-0p25"
+from = "2024-02-02"
+
+[[stage]]
+source = "ecmwf-forecast-0p4"
+from = "2022-01-21"
+
+[[stage]]
+source = "ecmwf-forecast-2016"
+from = "2016-01-01"
+
+[[stage]]
+source = "era5"
+from = "1980-01-01"

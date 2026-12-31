@@ -1,0 +1,91 @@
+id = "ecmwf-forecast-0p25"
+title = "ECMWF main forecast as issued, from 2 February 2024"
+kind = "past forecast"
+reader = "forecast-grib"
+# The same files on two mirrors. Each lacks a few that the other has. A third, on Amazon, turns
+# away most requests ("Slow Down"). Microsoft gives anyone a free token that lasts under an hour.
+urls = [
+    "https://storage.googleapis.com/ecmwf-open-data",
+    "https://ai4edataeuwest.blob.core.windows.net/ecmwf",
+]
+area = "globe"
+grid = 0.25
+run_hour = 12
+# Every 3 hours for 6 days, then every 6 hours to 10 days: [first, last, every].
+steps = [[0, 144, 3], [150, 240, 6]]
+# The first two days, 31 January and 1 February, came on a grid one column short.
+first = "2024-02-02"
+period = "day"
+late_after_days = 4
+licence = "CC BY 4.0"
+credit = "© European Centre for Medium-Range Weather Forecasts (ECMWF), www.ecmwf.int, https://creativecommons.org/licenses/by/4.0/. Rearranged, values unchanged. ECMWF accepts no liability for errors or omissions in the data. Copy by Google and Microsoft."
+
+[tokens]
+"https://ai4edataeuwest.blob.core.windows.net/ecmwf" = "https://planetarycomputer.microsoft.com/api/sas/v1/token/ai4edataeuwest/ecmwf"
+
+[[paths]]
+from = "2024-02-02"
+path = "0p25"
+
+[[paths]]
+from = "2024-02-28"
+path = "ifs/0p25"
+
+[[field]]
+id = "u10"
+name = "10u"
+stream = "oper"
+label = "Wind at 10 m, towards the east"
+units = "m s-1"
+
+[[field]]
+id = "v10"
+name = "10v"
+stream = "oper"
+label = "Wind at 10 m, towards the north"
+units = "m s-1"
+
+[[field]]
+id = "gust"
+name = "10fg"
+# Under this name from 93 to 144 hours, where the steps are 3 hours apart.
+other_names = ["10fg3"]
+stream = "oper"
+label = "Strongest gust at 10 m since the previous step"
+units = "m s-1"
+first = "2024-11-12"
+
+[[field]]
+id = "msl"
+name = "msl"
+stream = "oper"
+label = "Air pressure at sea level"
+units = "Pa"
+
+[[field]]
+id = "swh"
+name = "swh"
+stream = "wave"
+label = "Significant wave height, wind sea and swell together"
+units = "m"
+
+[[field]]
+id = "mwp"
+name = "mwp"
+stream = "wave"
+label = "Mean wave period"
+units = "s"
+
+[[field]]
+id = "mwd"
+name = "mwd"
+stream = "wave"
+label = "Mean wave direction, coming from"
+units = "degree"
+
+[[field]]
+id = "pp1d"
+name = "pp1d"
+stream = "wave"
+label = "Peak wave period"
+units = "s"
